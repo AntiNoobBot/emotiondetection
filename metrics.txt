@@ -1,0 +1,13 @@
+Test accuracy: 0.6223
+Test loss: 0.9388
+
+              precision    recall  f1-score   support
+
+       anger      0.545     0.375     0.444        32
+   happiness      0.611     0.773     0.682        75
+     neutral      0.600     0.560     0.579        75
+    surprise      0.717     0.647     0.680        51
+
+    accuracy                          0.622       233
+   macro avg      0.618     0.589     0.597       233
+weighted avg      0.622     0.622     0.616       233
