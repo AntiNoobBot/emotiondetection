@@ -1,0 +1,5 @@
+# Webcam inference dependencies; exact historical versions are not available.
+opencv-python
+numpy
+Pillow
+tensorflow
