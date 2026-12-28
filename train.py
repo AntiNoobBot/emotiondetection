@@ -21,7 +21,8 @@ import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
 
-OUT_DIR = "/home/claude/emotion_capstone"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.environ.get("EMOTION_OUTPUT_DIR", os.path.join(BASE_DIR, "training_output"))
 IMG_SIZE = 48
 SEED = 42
 

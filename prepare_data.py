@@ -15,10 +15,11 @@ import cv2
 import numpy as np
 import pandas as pd
 
-DATA_DIR = "/home/claude/facial_expressions"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.environ.get("EMOTION_DATA_DIR", os.path.join(BASE_DIR, "dataset"))
 IMG_DIR = os.path.join(DATA_DIR, "images")
 LEGEND_CSV = os.path.join(DATA_DIR, "data", "legend.csv")
-OUT_DIR = "/home/claude/emotion_capstone"
+OUT_DIR = os.environ.get("EMOTION_OUTPUT_DIR", os.path.join(BASE_DIR, "training_output"))
 
 IMG_SIZE = 48
 MAX_PER_CLASS = 500      # cap dominant classes (neutral, happiness)
@@ -44,6 +45,7 @@ def crop_face(gray_img):
 
 
 def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
     df = pd.read_csv(LEGEND_CSV)
     df["emotion"] = df["emotion"].str.lower()
 

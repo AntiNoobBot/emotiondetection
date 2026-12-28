@@ -19,8 +19,9 @@ from PIL import Image, ImageTk
 from tensorflow import keras
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "emotion_cnn.keras")
-CLASSES_PATH = os.path.join(BASE_DIR, "classes.json")
+MODEL_DIR = os.environ.get("EMOTION_MODEL_DIR", BASE_DIR)
+MODEL_PATH = os.path.join(MODEL_DIR, "emotion_cnn.keras")
+CLASSES_PATH = os.path.join(MODEL_DIR, "classes.json")
 IMG_SIZE = 48
 
 face_cascade = cv2.CascadeClassifier(
@@ -36,6 +37,8 @@ class EmotionApp:
         with open(CLASSES_PATH) as f:
             self.classes = json.load(f)
         self.model = keras.models.load_model(MODEL_PATH)
+        if self.model.output_shape[-1] != len(self.classes):
+            raise ValueError("Model output size and class-label file do not agree.")
 
         self.cap = cv2.VideoCapture(0)
         if not self.cap.isOpened():
